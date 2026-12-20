@@ -11,12 +11,12 @@ A responsive, data-driven website for fishermen on Morocco's Atlantic coast: cat
 
 ## Run it
 
-Open `index.html` in any browser. No build step or dependencies.
+Open `public/index.html` in any browser. No build step or dependencies.
 
 Optional local server (from this folder):
 
 ```powershell
-python -m http.server 8000
+python -m http.server 8000 --directory public
 ```
 
 Then visit `http://localhost:8000`.
@@ -43,3 +43,4 @@ Edit `data.js`:
 ## Note
 
 Prices are indicative sample rates, not a live commodity feed. To use a real price source, replace `priceOf()` in `script.js` with an API call and keep `data.js` as the fallback.
+
