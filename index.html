@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BahriConnect — the network for fishermen in Morocco. Share your catch, check Atlantic sea conditions, find fair DH prices, and connect with the coastal community." />
+  <title>BahriConnect — The Fisherman's Network in Morocco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ SVG icon sprite ============ -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-anchor" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="2"/><path d="M12 22V7"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+    </symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24">
+      <path d="M3 12c0-3 4-5.5 9-5.5s9 2.5 9 5.5-4 5.5-9 5.5S3 15 3 12Z"/><path d="M21 12l3-4v8l-3-4Z"/><circle cx="7.5" cy="11" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24">
+      <path d="M2 7c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 12c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 17c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/>
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24">
+      <path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.2"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>
+    </symbol>
+    <symbol id="i-boat" viewBox="0 0 24 24">
+      <path d="M2 16h20l-3 5H5l-3-5Z"/><path d="M12 16V3"/><path d="M12 4l7 11h-7Z"/><path d="M12 8 6 15h6"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4 12 5 5L20 6"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2 3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1L12 2Z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="BahriConnect home">
+        <span class="brand-mark"><svg><use href="#i-anchor"/></svg></span>
+        <span class="brand-text">Bahri<span>Connect</span></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#catches">Catches</a>
+        <a href="#market">Market</a>
+        <a href="#sea">Sea conditions</a>
+        <a href="#community">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#join" class="btn btn-primary btn-sm">Join the crew <svg><use href="#i-arrow"/></svg></a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse"></span> The fisherman's network · Morocco</span>
+          <h1>The sea connects us.<br /><span>Now we connect you to it.</span></h1>
+          <p class="hero-lead">Share today's catch, check Atlantic conditions before you sail, and get a fair price in dirhams for what you bring home — built for the fishermen of Morocco's coast.</p>
+
+          <form class="hero-search" id="hero-search">
+            <svg class="search-icon"><use href="#i-search"/></svg>
+            <input type="text" id="hero-search-input" placeholder="Search a fish species or port…" aria-label="Search species or port" />
+            <button type="submit" class="btn btn-primary">Search <svg><use href="#i-arrow"/></svg></button>
+          </form>
+
+          <div class="hero-trust">
+            <div class="avatar-stack" aria-hidden="true">
+              <span>AB</span><span>YF</span><span>HA</span><span>+9k</span>
+            </div>
+            <p>Trusted by <strong>9,600+</strong> fishermen across <strong>7 Moroccan ports</strong></p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card hero-card-main">
+            <div class="hc-top">
+              <span class="hc-badge"><svg><use href="#i-boat"/></svg> Live catch</span>
+              <span class="hc-time"><svg><use href="#i-clock"/></svg> 2 min ago</span>
+            </div>
+            <div class="hc-fish">
+              <div class="fish-illustration">
+                <svg><use href="#i-fish"/></svg>
+              </div>
+              <div>
+                <strong>Atlantic Sardine</strong>
+                <span>180 kg · Casablanca</span>
+              </div>
+              <span class="hc-price">2,160 DH</span>
+            </div>
+            <div class="hc-divider"></div>
+            <div class="hc-stats">
+              <div><small>Sea state</small><strong>Calm</strong></div>
+              <div><small>Wind</small><strong>12 kn</strong></div>
+              <div><small>Buyers</small><strong>6 nearby</strong></div>
+            </div>
+          </div>
+
+          <div class="hero-card hero-card-float">
+            <span class="float-icon"><svg><use href="#i-tag"/></svg></span>
+            <div><small>Fair price today</small><strong>+18% vs. yesterday</strong></div>
+          </div>
+
+          <div class="wave-lines">
+            <svg viewBox="0 0 600 200" preserveAspectRatio="none"><use href="#i-waves"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="hero-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,45 L1440,90 L0,90 Z"/></svg>
+      </div>
+    </section>
+
+    <!-- ============ Quick actions ============ -->
+    <section class="section section-actions">
+      <div class="container">
+        <div class="action-grid">
+          <button class="action-card" id="open-log-modal">
+            <span class="action-icon teal"><svg><use href="#i-fish"/></svg></span>
+            <span class="action-text"><strong>Log a catch</strong><small>Record what you landed today</small></span>
+            <svg class="action-arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <a class="action-card" href="#market">
+            <span class="action-icon orange"><svg><use href="#i-tag"/></svg></span>
+            <span class="action-text"><strong>Market prices</strong><small>Check today's rates</small></span>
+            <svg class="action-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="action-card" href="#sea">
+            <span class="action-icon blue"><svg><use href="#i-wind"/></svg></span>
+            <span class="action-text"><strong>Sea conditions</strong><small>Plan a safe trip</small></span>
+            <svg class="action-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="action-card" href="#community">
+            <span class="action-icon purple"><svg><use href="#i-users"/></svg></span>
+            <span class="action-text"><strong>Find crew</strong><small>Connect with fishermen</small></span>
+            <svg class="action-arrow"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Today's catches ============ -->
+    <section class="section" id="catches">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow dark">Fresh from the water</span>
+            <h2>Today's landings <span class="count-pill" id="catch-count">0 catches</span></h2>
+            <p>Real catches, shared by fishermen on the network minutes after they dock.</p>
+          </div>
+          <a href="#join" class="text-link">Share your catch <svg><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="filter-chips reveal" id="catch-filters" role="group" aria-label="Filter catches by species">
+          <!-- populated from data.js -->
+        </div>
+
+        <div class="catch-grid" id="catch-grid">
+          <!-- populated from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Market + Sea ============ -->
+    <section class="section section-tint" id="market">
+      <div class="container dual-grid">
+        <!-- Market prices -->
+        <div class="panel reveal">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow dark">Live rates</span>
+              <h2>Fish market prices</h2>
+              <p>Average price per kg across the network today.</p>
+            </div>
+          </div>
+          <div class="table-search">
+            <svg><use href="#i-search"/></svg>
+            <input type="text" id="market-search" placeholder="Filter by species…" aria-label="Filter market prices" />
+          </div>
+          <div class="table-wrap">
+            <table class="price-table">
+              <thead><tr><th>Species</th><th>Price / kg</th><th>Trend</th></tr></thead>
+              <tbody id="price-rows">
+                <!-- populated from data.js -->
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Indicative rates derived from 7 days of BahriConnect landing data. <span id="data-note">Loading catalogue…</span></p>
+        </div>
+
+        <!-- Sea conditions -->
+        <div class="panel reveal" id="sea">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow dark">Before you sail</span>
+              <h2>Sea conditions</h2>
+              <p>Pick a port to see current conditions.</p>
+            </div>
+            <span class="source-badge loading" id="sea-source">Connecting…</span>
+          </div>
+          <div class="port-tabs" id="port-tabs" role="group" aria-label="Choose a port">
+            <!-- populated from data.js -->
+          </div>
+          <div class="sea-status" id="sea-status">
+            <span class="status-icon"><svg><use href="#i-waves"/></svg></span>
+            <div><small>Overall condition</small><strong id="sea-verdict">Good to sail</strong></div>
+            <span class="status-pill" id="sea-pill">Calm seas</span>
+          </div>
+          <div class="sea-metrics">
+            <div class="metric"><svg><use href="#i-wind"/></svg><small>Wind</small><strong id="m-wind">12 kn NE</strong></div>
+            <div class="metric"><svg><use href="#i-waves"/></svg><small>Wave height</small><strong id="m-wave">0.8 m</strong></div>
+            <div class="metric"><svg><use href="#i-anchor"/></svg><small>Swell</small><strong id="m-swell">6 s</strong></div>
+            <div class="metric"><svg><use href="#i-clock"/></svg><small>Visibility</small><strong id="m-vis">9 km</strong></div>
+          </div>
+          <div class="forecast" id="forecast">
+            <!-- populated from data.js / live forecast -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div>
+            <span class="eyebrow dark">Simple by design</span>
+            <h2>How BahriConnect works</h2>
+            <p>Three steps between the boat and a better day's earning.</p>
+          </div>
+        </div>
+        <div class="steps-grid" id="steps-grid">
+          <!-- populated from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Community ============ -->
+    <section class="section section-tint" id="community">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow dark">From the community</span>
+            <h2>Built by the people who fish</h2>
+            <p>Stories from fishermen who use BahriConnect every day.</p>
+          </div>
+        </div>
+        <div class="testimonial-grid" id="testimonial-grid">
+          <!-- populated from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Join CTA ============ -->
+    <section class="section cta-section" id="join">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-copy">
+            <span class="eyebrow">Come aboard</span>
+            <h2>Ready to sail smarter?</h2>
+            <p>Join thousands of fishermen getting fair prices, safer trips, and a stronger voice on the water. Free to join, always.</p>
+            <ul class="cta-list">
+              <li><svg><use href="#i-check"/></svg> Free forever for fishermen</li>
+              <li><svg><use href="#i-check"/></svg> Verified buyers in your port</li>
+              <li><svg><use href="#i-check"/></svg> Real-time sea &amp; price updates</li>
+            </ul>
+          </div>
+          <form class="join-form" id="join-form" novalidate>
+            <h3>Create your free account</h3>
+            <label for="join-name">Full name</label>
+            <input type="text" id="join-name" name="name" placeholder="e.g. Ahmed Bennani" required />
+            <label for="join-email">Email or phone</label>
+            <input type="text" id="join-email" name="email" placeholder="you@example.com" required />
+            <label for="join-role">I am a…</label>
+            <select id="join-role" name="role" required>
+              <option value="">Select one</option>
+              <option value="fisherman">Fisherman / boat owner</option>
+              <option value="buyer">Buyer / trader</option>
+              <option value="crew">Crew member</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-block">Join BahriConnect <svg><use href="#i-arrow"/></svg></button>
+            <p class="form-note">No spam. Just the sea and the catch.</p>
+            <p class="form-success" id="form-success" hidden><svg><use href="#i-check"/></svg> You're on the crew list! We'll be in touch soon.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark"><svg><use href="#i-anchor"/></svg></span>
+          <span class="brand-text">Bahri<span>Connect</span></span>
+        </a>
+        <p>Connecting the people who work the water — one catch, one port, one community at a time.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="WhatsApp">✆</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#catches">Today's catches</a>
+        <a href="#market">Market prices</a>
+        <a href="#sea">Sea conditions</a>
+        <a href="#community">Community</a>
+      </div>
+      <div class="footer-col">
+        <h4>For fishermen</h4>
+        <a href="#how">How it works</a>
+        <a href="#join">Join the network</a>
+        <a href="#" id="open-log-modal-footer">Log a catch</a>
+        <a href="#join">Safety tips</a>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in touch</h4>
+        <p class="footer-contact"><svg><use href="#i-mail"/></svg> hello@bahriconnect.com</p>
+        <p class="footer-contact"><svg><use href="#i-pin"/></svg> Port de Casablanca, Maroc</p>
+        <a href="#join" class="footer-cta">Get updates <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> BahriConnect. Made for the sea and the people on it.</p>
+      <p><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a> · <a href="#" id="reset-data">Reset saved data</a></p>
+    </div>
+  </footer>
+
+  <!-- Autocomplete options generated from data.js -->
+  <datalist id="species-list"></datalist>
+  <datalist id="port-list"></datalist>
+
+  <!-- ============ Log-a-catch modal ============ -->
+  <div class="modal" id="log-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="Close dialog"><svg><use href="#i-close"/></svg></button>
+      <span class="eyebrow dark">Fresh off the boat</span>
+      <h2 id="modal-title">Log your catch</h2>
+      <p>It'll appear in today's landings right away.</p>
+      <form id="log-form">
+        <label for="log-species">Species</label>
+        <input type="text" id="log-species" list="species-list" placeholder="e.g. Atlantic Sardine" required />
+        <div class="form-row">
+          <div><label for="log-weight">Weight (kg)</label><input type="number" id="log-weight" min="1" placeholder="42" required /></div>
+          <div><label for="log-port">Port</label><input type="text" id="log-port" list="port-list" placeholder="Casablanca" required /></div>
+        </div>
+        <label for="log-price">Asking price (DH)</label>
+        <input type="number" id="log-price" min="1" placeholder="18900" required />
+        <button type="submit" class="btn btn-primary btn-block">Publish catch <svg><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ Toast ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg><use href="#i-check"/></svg><span></span></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
